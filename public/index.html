@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form Relay — demo</title>
+    <style>
+        :root {
+            font-family: system-ui, sans-serif;
+            color: #173236;
+            background: #f4f6f2
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0
+        }
+
+        header {
+            background: #123b3d;
+            color: white;
+            padding: 26px 8vw
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin: .2rem 0
+        }
+
+        header p {
+            margin: .4rem 0;
+            color: #c5ded8
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 0 22px
+        }
+
+        .notice {
+            background: #fff4d9;
+            border: 1px solid #e6c57a;
+            padding: 14px 18px;
+            border-radius: 14px;
+            line-height: 1.5
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.25fr .9fr;
+            gap: 18px;
+            margin-top: 18px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #d5e1da;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 28px #1a443c0d
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin: 14px 0 6px
+        }
+
+        select,
+        input,
+        textarea {
+            font: inherit;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #aac3bc;
+            border-radius: 9px;
+            background: #fff;
+            color: #173236
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical
+        }
+
+        button {
+            font: inherit;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 16px;
+            cursor: pointer;
+            background: #e4efeb;
+            color: #154a42;
+            font-weight: 650
+        }
+
+        button.primary {
+            background: #096a5d;
+            color: white
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0
+        }
+
+        .small {
+            font-size: .88rem;
+            color: #4c6b64;
+            line-height: 1.5
+        }
+
+        .pill {
+            display: inline-block;
+            background: #d9eee4;
+            color: #115b50;
+            border-radius: 99px;
+            padding: 5px 10px;
+            font-size: .8rem;
+            font-weight: 700
+        }
+
+        .source {
+            border-left: 3px solid #6cb69c;
+            padding: 8px 14px;
+            background: #f0f8f3;
+            line-height: 1.5
+        }
+
+        .progress {
+            height: 7px;
+            background: #e3ece7;
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: #18917c
+        }
+
+        .reviewItem {
+            padding: 13px 0;
+            border-bottom: 1px solid #e1ebe5
+        }
+
+        .reviewItem strong {
+            display: block
+        }
+
+        a {
+            color: #096a5d
+        }
+
+        details {
+            margin-top: 18px
+        }
+
+        .hide {
+            display: none
+        }
+
+        @media(max-width:760px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                padding: 22px
+            }
+
+            .wrap {
+                padding: 0 14px
+            }
+        }
+    /* Visual system: calm, legible and source-first. */
+:root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #16343a; background: #f5f3ed; }
+body { background: linear-gradient(180deg, #eef2ee 0, #f8f6f0 420px); }
+header { background: radial-gradient(circle at 88% 15%, #315b5d 0, transparent 34%), #12383d; padding: 30px max(24px, calc((100vw - 1150px) / 2)); border-bottom: 5px solid #e2b879; }
+header .pill { background: #d8ebe2; color: #184b48; letter-spacing: .09em; font-size: .68rem; padding: 7px 11px; }
+header h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.035em; margin: 12px 0 8px; }
+header p { color: #d7e9e3; font-size: 1rem; line-height: 1.5; max-width: 680px; }
+.wrap { max-width: 1200px; margin: 30px auto 48px; padding: 0 24px; }
+.notice { background: #fff8e7; color: #5c4a27; border: 1px solid #ead9b5; border-left: 4px solid #d79d4c; border-radius: 12px; padding: 15px 20px; line-height: 1.55; }
+.grid { grid-template-columns: minmax(0, 1.4fr) minmax(280px, .85fr); gap: 24px; margin-top: 24px; align-items: start; }
+.card { background: #fffefa; border: 1px solid #dae4dd; border-radius: 20px; padding: 30px; box-shadow: 0 12px 36px rgba(26, 57, 52, .08); }
+#walk h2 { color: #102e35; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.4; margin: 20px 0; }
+.progress { height: 8px; background: #e4ece7; border-radius: 99px; }
+.progress span { background: linear-gradient(90deg, #1d8071, #74b9a1); border-radius: inherit; }
+.source { background: #eef6f1; border-left: 4px solid #4b9c83; border-radius: 4px 12px 12px 4px; padding: 16px 18px; line-height: 1.55; }
+.source strong { color: #205e53; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+label { color: #203d40; font-weight: 700; margin: 20px 0 8px; } ̰
+textarea, select, input { background: #fff; color: #172f33; border: 1px solid #b8ccc1; border-radius: 12px; padding: 14px; }
+textarea { min-height: 110px; line-height: 1.5; }
+textarea:focus, select:focus, input:focus { outline: 3px solid #b7e0cf; border-color: #237f6e; }
+button { border-radius: 11px; padding: 12px 16px; background: #e7f1eb; color: #195e51; font-weight: 700; transition: transform .15s, box-shadow .15s, background .15s; }
+button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(25, 80, 66, .15); background: #d8ebe0; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #d79d4c; outline-offset: 3px; }
+button.primary { background: #176c5d; color: white; }
+button.primary:not(:disabled):hover { background: #105447; }
+#unknown { background: #fff8ea; color: #765725; }
+.row { gap: 10px; }
+.small { color: #526d69; line-height: 1.6; }
+.pill { background: #e0f0e8; color: #226957; letter-spacing: .07em; font-size: .68rem; padding: 7px 10px; }
+aside .card { background: #f9fcf9; }
+aside h3 { color: #173f3a; font-size: 1.05rem; }
+a { color: #176c5d; text-underline-offset: 3px; }
+details { border-top: 1px solid #dce9df; padding-top: 14px; }
+summary { color: #245d53; font-weight: 700; cursor: pointer; }
+@media (max-width: 760px) { header { padding: 25px 20px; } .wrap { padding: 0 16px; } .grid { grid-template-columns: 1fr; } .card { padding: 22px; } }
+/* Form Relay: a field-guide surface */
+body { background: #e8edf8; color: #18233e; font-family: "Avenir Next", "Noto Sans Devanagari", system-ui, sans-serif; }
+header { position: relative; overflow: hidden; background: #283c9b; border-bottom: 7px solid #d6ec69; padding-top: 42px; padding-bottom: 42px; }
+header h1 { font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(2.8rem, 5vw, 4.5rem); letter-spacing: -.035em; line-height: 1; margin: 16px 0 12px; }
+header p { color: #f1f4ff; font-size: 1.05rem; max-width: 42rem; line-height: 1.5; }
+header .pill { background: #d6ec69; color: #1b2542; border-radius: 3px; letter-spacing: .03em; }
+header::after { content: ""; position: absolute; right: max(6vw, calc((100vw - 1200px) / 2)); top: 25px; width: 115px; height: 130px; border: 2px solid #d6ec69; background: repeating-linear-gradient(to bottom, transparent 0 19px, rgba(255,255,255,.42) 20px 21px); transform: rotate(6deg); opacity: .7; pointer-events: none; }
+.wrap { max-width: 1200px; margin: 30px auto 64px; }
+.notice { background: #f9f5d9; color: #3b371b; border: 1px solid #d6cf93; border-left: 5px solid #8b7928; border-radius: 4px; }
+.grid { gap: 20px; align-items: start; }
+.card { background: #fff; border: 1px solid #bac6db; border-radius: 6px; box-shadow: none; }
+#pdfImport { background: #dce5ff; border: 1px solid #9baee2; border-left: 6px solid #283c9b; padding: 20px 24px; }
+#pdfImport summary { color: #192d82; font-size: 1.08rem; }
+#walk { border-top: 7px solid #d6ec69; padding: 36px; }
+#walk h2 { color: #17264a; font-size: clamp(1.65rem, 2.6vw, 2.35rem); line-height: 1.3; letter-spacing: -.02em; }
+.progress { height: 6px; background: #d9e0f1; border-radius: 0; }
+.progress span { background: #344db6; border-radius: 0; }
+.source { background: #edf1ff; border: 0; border-left: 5px solid #4057b6; border-radius: 0; color: #24345f; padding: 18px 20px; }
+.source strong { color: #253980; text-transform: none; letter-spacing: 0; font-size: .85rem; }
+aside .card { background: #f3f5ff; border-color: #b7c4e2; }
+aside .card:first-child { background: #dce5ff; border-color: #9baee2; }
+aside .pill { color: #203579; background: #c2d1fa; border-radius: 3px; letter-spacing: 0; }
+aside h3, label { color: #1c2a50; }
+.small { color: #40506e; }
+a { color: #263fa2; text-underline-offset: 3px; }
+textarea, select, input { color: #17233c; background: #fff; border: 1px solid #8493b5; border-radius: 4px; }
+textarea:focus, select:focus, input:focus { border-color: #283c9b; outline: 3px solid #acbdf7; outline-offset: 2px; }
+button { background: #eef2ff; color: #203579; border: 1px solid #9aabd5; border-radius: 4px; box-shadow: none; }
+button:not(:disabled):hover { background: #dce5ff; transform: none; box-shadow: none; }
+button.primary { background: #283c9b; border-color: #283c9b; color: white; }
+button.primary:not(:disabled):hover { background: #192c80; }
+#unknown { background: #f4f5bb; border-color: #c4ca66; color: #303b16; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #344db6; outline-offset: 3px; }
+@media (max-width: 760px) { header { padding: 32px 20px; } header::after { display: none; } #walk { padding: 24px; } }
+:root { background: #e8edf8; }
+body { min-height: 100vh; }
+header::before { content: "•••"; position: absolute; z-index: 1; right: max(6vw, calc((100vw - 1200px) / 2)); margin-right: 80px; top: 88px; display: grid; place-items: center; width: 66px; height: 42px; border-radius: 22px 22px 22px 4px; background: #d6ec69; color: #283c9b; letter-spacing: 3px; font-weight: 700; pointer-events: none; }
+.wrap:has(#walk.hide) { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .85fr); grid-template-areas: "notice notice" "import import" "review side" "footer footer"; gap: 20px 24px; align-items: start; }
+.wrap:has(#walk.hide) > .notice { grid-area: notice; }
+.wrap:has(#walk.hide) > #pdfImport { grid-area: import; margin-top: 0 !important; }
+.wrap:has(#walk.hide) > .grid { grid-area: side; display: block; margin-top: 0; }
+.wrap:has(#walk.hide) > #review { grid-area: review; margin-top: 0; border-top: 7px solid #d6ec69; }
+.wrap:has(#walk.hide) > #sourceFooter { grid-area: footer; margin: 0; }
+@media (max-width: 760px) { header::before { display: none; } .wrap:has(#walk.hide) { grid-template-columns: 1fr; grid-template-areas: "notice" "import" "review" "side" "footer"; } }
+</style>
+</head>
+
+<body>
+    <header><span class="pill">OPEN INITIATIVE · WORKING DEMO</span>
+        <h1>Form Relay</h1>
+        <p>Understand a form, prepare a draft, and hand unresolved questions to someone you trust.</p>
+    </header>
+    <main class="wrap">
+        <div class="notice"><strong>Illustrative prototype — use synthetic answers only.</strong> This is not an
+            official form or an eligibility check. It cannot sign or submit anything. Verify all wording with the office
+            and a trusted person.</div>
+        <details class="card" id="pdfImport" style="margin-top:24px">
+            <summary>Bring a form PDF</summary>
+            <p class="small">Use a blank or synthetic PDF and synthetic answers in this prototype. Extraction happens locally. Choose and verify each passage before starting; scanned pages need manual transcription. No form is submitted.</p>
+            <label for="pdfFile">Choose a PDF (up to 10 MB and 20 pages)</label>
+            <input id="pdfFile" type="file" accept=".pdf,application/pdf">
+            <p id="pdfStatus" class="small" role="status"></p>
+            <div id="pdfBuilder" class="hide">
+                <p><a id="pdfPreviewLink" target="_blank" rel="noopener">Open selected PDF ↗</a></p><label for="pdfPage">Page</label>
+                <select id="pdfPage"></select>
+                <p class="small">Select a passage below and use it as the source. Extracted text can lose layout or omit content: check it against the PDF. For scanned or missing text, transcribe from the PDF and check the box after comparing it with the original.</p>
+                <pre id="pdfText" tabindex="0" style="white-space:pre-wrap;max-height:240px;overflow:auto;background:#eef6f1;border-radius:12px;padding:16px"></pre>
+                <button type="button" id="pdfUseSelection">Use selected passage</button>
+                <label for="pdfQuote">Source passage from this page</label>
+                <textarea id="pdfQuote" placeholder="Select or type the exact passage"></textarea>
+                <label class="small"><input id="pdfManual" type="checkbox" style="width:auto"> I transcribed this passage from the selected PDF page and checked it against the original. It cannot be machine-verified.</label>
+                <label for="pdfAsk">Question to ask</label>
+                <textarea id="pdfAsk" placeholder="Write a question grounded in that passage"></textarea>
+                <button type="button" id="pdfAdd">Add question</button>
+                <button type="button" id="pdfSuggest">Suggest likely labels</button>
+                <p class="small">Suggestions are only text patterns. Review and remove irrelevant items; fields may be missed or combined. No official form is completed.</p>
+                <ol id="pdfQuestions"></ol>
+                <p class="small">Edit or remove each question. Blank wording prevents starting.</p>
+                <button type="button" class="primary" id="pdfStart">Start guided questions</button>
+                <p class="small">Starting replaces current demo answers and helper question. Imported questions remain in the source language; translation is not automatic. Reload to return to the curated demo.</p>
+            </div>
+        </details>
+        <div class="grid">
+            <section class="card" id="walk">
+                <div class="progress"><span id="bar"></span></div>
+                <p class="small" id="step"></p>
+                <h2 id="question"></h2>
+                <div class="source"><strong>Original form reference</strong>
+                    <p id="original"></p><a id="sourceLink" target="_blank" rel="noopener">Open the Delhi WCD
+                        self-declaration ↗</a>
+                </div><label for="answer" id="answerLabel">Your answer</label><textarea id="answer"
+                    placeholder="Type a synthetic answer, or leave it unknown"></textarea>
+                <div class="row"><button id="listen">▶ Hear question</button><button id="record">● Record
+                        answer</button><button id="unknown">I’m not sure</button></div>
+                <p class="small" id="status" role="status"></p>
+                <div class="row"><button id="back">← Back</button><button class="primary" id="next">Next →</button>
+                </div>
+            </section>
+            <aside>
+                <section class="card"><span class="pill">YOUR LANGUAGE</span><label for="lang">Review and
+                        questions</label><select id="lang">
+                        <option value="hi-IN">हिन्दी</option>
+                        <option value="en-IN">English</option>
+                        <option value="pa-IN">ਪੰਜਾਬੀ</option>
+                    </select>
+                    <p class="small">Names and numbers are preserved exactly. Imported questions stay in their source language; choose a matching language for speech. Unknowns stay unresolved — the app never
+                        guesses a legal declaration.</p>
+                    <details>
+                        <summary>Voice and translation</summary>
+                        <p class="small">Using voice or translation sends synthetic audio or text to Sarvam through the
+                            local server. The key stays in your local .env file, not this page. Without the server, text
+                            entry and browser voice preview still work.</p>
+                    </details>
+                </section>
+                <section class="card" style="margin-top:18px">
+                    <h3>How it works</h3>
+                    <p class="small">1. Answer or mark unknown<br>2. Review a user-language draft beside the form
+                        notes<br>3. Ask a trusted helper about unresolved items<br>4. Confirm independently before doing
+                        anything official</p>
+                </section>
+            </aside>
+        </div>
+        <section class="card hide" id="review"><span class="pill">REVIEW · NOT FOR SUBMISSION</span>
+            <h2>Your draft and questions</h2>
+            <p class="small">Only a partial, illustrative preparation note. It is not the official form and must not
+                be filed as one.</p>
+            <div id="items"></div><label for="helper">Question for a trusted helper (optional)</label><textarea
+                id="helper" placeholder="What would you like to ask?"></textarea>
+            <div class="row"><button id="readback">▶ Hear my answers</button><button id="translate">Translate helper
+                    question to Hindi</button><button id="copy">Copy preparation note</button><button id="edit">← Edit
+                    answers</button></div>
+            <p class="small" id="helperTranslation"></p>
+            <p class="small" id="reviewStatus" role="status"></p>
+        </section>
+        <p class="small" id="sourceFooter">Source: Delhi> Department of Women &amp; Child Development self-declaration for women in
+            distress. This demo covers only selected fields, not all conditions. No information is saved by this page.
+        </p>
+    </main>
+    <script src="/app.js">
+    </script>
+</body>
+
+</html>
